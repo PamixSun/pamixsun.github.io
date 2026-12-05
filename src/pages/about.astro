@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { Briefcase, GraduationCap, Mail, ExternalLink } from 'lucide-astro';
+
+const timeline = [
+  {
+    period: '2022 – 2024',
+    role: 'Principal Engineer',
+    org: 'Pazhou Lab, Guangzhou',
+    detail: 'Led medical AI research and multimodal systems engineering, publishing in Scientific Data, Neurocomputing, ICASSP, and IJCNN.',
+  },
+  {
+    period: '2021 – 2022',
+    role: 'Senior Researcher',
+    org: 'Tencent Jarvis Lab, Shenzhen',
+    detail: 'Researched vision transformers, self-supervised learning, and multi-task networks for retinal fundus analysis (MICCAI, ECCV).',
+  },
+  {
+    period: '2018 – 2021',
+    role: 'Senior Engineer',
+    org: 'Intelligent Health Unit, Baidu Inc., Beijing',
+    detail: 'Developed deep learning systems for ophthalmic screening, OCT analysis, and retinal vessel segmentation (Ophthalmology, MedIA, TMI).',
+  },
+  {
+    period: '2017 – 2018',
+    role: 'Research Engineer',
+    org: 'CVTE Research, Guangzhou',
+    detail: 'Applied deep object detection and biomedical signal processing for medical imaging and ECG analysis (EMBC, OMIA, CinC).',
+  },
+  {
+    period: '2016 – 2017',
+    role: 'Research Assistant',
+    org: 'Dept. of Electrical & Electronic Engineering, The University of Hong Kong',
+    detail: 'Worked on adaptive signal processing and statistical estimation algorithms.',
+  },
+  {
+    period: '2013 & 2016',
+    role: 'B.Eng. & M.Eng.',
+    org: 'School of Automation, Guangdong University of Technology',
+    detail: 'Published fast O(N log N) DeLong ROC analysis algorithm in IEEE Signal Processing Letters.',
+  },
+];
+
+const profiles = [
+  { label: 'GitHub', desc: 'Open-source code & tools', href: SITE.socials.github },
+  { label: 'Hugging Face', desc: 'Open-weight vision models & Spaces', href: SITE.socials.huggingface },
+  { label: 'Google Scholar', desc: 'Citations & full publication record', href: SITE.socials.scholar },
+  { label: 'ResearchGate', desc: 'Academic network & preprints', href: SITE.socials.researchgate },
+  { label: 'StackOverflow', desc: 'Engineering Q&A', href: SITE.socials.stackoverflow },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Biography, career timeline, and research interests of Xu Sun (PamixSun), AI Engineer & Researcher."
+>
+  <div class="max-w-3xl space-y-12">
+    <section class="flex flex-col sm:flex-row items-start gap-6">
+      <img
+        src={SITE.avatar}
+        alt={SITE.author}
+        width="112"
+        height="112"
+        class="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl object-cover border border-slate-200 dark:border-slate-800 shadow-sm shrink-0"
+      />
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+          About Xu Sun
+        </h1>
+        <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-3">
+          {SITE.role}
+        </p>
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          I am an AI Engineer and Researcher. My work spans autonomous AI agents, multimodal 3D systems, medical image analysis, statistical signal processing, and statistical learning theory.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-6">
+        <Briefcase class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+        Experience &amp; Education
+      </h2>
+      <ol class="relative border-l border-slate-200 dark:border-slate-800 ml-2.5 space-y-7">
+        {timeline.map((item) => (
+          <li class="pl-6 relative">
+            <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-[#fafaf9] dark:ring-slate-950"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                {item.role}
+              </h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                {item.period}
+              </span>
+            </div>
+            <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-1">
+              {item.org}
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              {item.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-4">
+        <GraduationCap class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+        Elsewhere on the Internet
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {profiles.map((p) => (
+          <a
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-4 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
+          >
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">{p.label}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{p.desc}</div>
+            </div>
+            <ExternalLink class="h-4 w-4 text-slate-400" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6">
+      <h2 class="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white mb-2">
+        <Mail class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+        Contact
+      </h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Feel free to reach out via email at{' '}
+        <a href={`mailto:${SITE.email}`} class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+          {SITE.email}
+        </a>{' '}
+        or start a conversation on the <a href="/discussions" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Discussions</a> page.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

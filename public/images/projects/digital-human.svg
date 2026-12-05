@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg2)"/>
+  <circle cx="400" cy="195" r="115" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+  <circle cx="400" cy="195" r="82" stroke="#38bdf8" stroke-width="2" opacity="0.8"/>
+  <ellipse cx="400" cy="195" rx="54" ry="72" stroke="#a5b4fc" stroke-width="1.5"/>
+  <path d="M350 185Q400 155 450 185" stroke="#818cf8" stroke-width="1.5"/>
+  <path d="M355 215Q400 245 445 215" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="378" cy="182" r="5" fill="#38bdf8"/>
+  <circle cx="422" cy="182" r="5" fill="#38bdf8"/>
+  <path d="M382 222Q400 232 418 222" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+  <g stroke="#6366f1" stroke-width="2" stroke-linecap="round">
+    <path d="M120 350V330M135 350V310M150 350V322M165 350V295M180 350V318M195 350V335M210 350V305M225 350V328"/>
+    <path d="M575 350V325M590 350V300M605 350V320M620 350V290M635 350V315M650 350V332M665 350V308M680 350V335"/>
+  </g>
+  <text x="400" y="365" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">Script -> Audio2Motion -> Real-Time 3D Render</text>
+</svg>

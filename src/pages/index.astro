@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BentoProjects from '../components/BentoProjects.astro';
+import PostCard from '../components/PostCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { PROJECTS } from '../data/projects';
+import { PUBLICATIONS } from '../data/publications';
+import { ArrowRight } from 'lucide-astro';
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+const selectedPubs = PUBLICATIONS.filter((p) => p.featured);
+---
+
+<BaseLayout>
+  <Hero />
+
+  <!-- Selected Work (Bento Grid) -->
+  <section class="mt-10 sm:mt-14">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Selected Work
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Systems, open-weight models, and engineering tools.
+        </p>
+      </div>
+      <a
+        href="/work"
+        class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors"
+      >
+        All projects <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+    <BentoProjects projects={featuredProjects} bento={true} />
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="mt-16 sm:mt-20">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Latest Writing
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Engineering notes, demos, and research deep-dives.
+        </p>
+      </div>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors"
+      >
+        All posts <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {latestPosts.map((post) => (
+        <PostCard post={post} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Selected Publications -->
+  <section class="mt-16 sm:mt-20">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Selected Publications
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Highlighted peer-reviewed papers with PDF, code, and BibTeX.
+        </p>
+      </div>
+      <a
+        href="/publications"
+        class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors"
+      >
+        View all ({PUBLICATIONS.length}) <ArrowRight class="h-4 w-4" />
+      </a>
+    </div>
+    <ul class="space-y-4">
+      {selectedPubs.map((pub) => (
+        <PublicationItem pub={pub} />
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

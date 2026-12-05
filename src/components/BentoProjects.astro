@@ -1,0 +1,82 @@
+---
+import type { Project } from '../data/projects';
+import { ExternalLink, Github, Sparkles, FileText, Play } from 'lucide-astro';
+
+interface Props {
+  projects: Project[];
+  bento?: boolean;
+}
+
+const { projects, bento = true } = Astro.props;
+---
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  {projects.map((project, index) => {
+    const isHeroCard = bento && index === 0;
+    return (
+      <article
+        class:list={[
+          'group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 shadow-xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700/70 transition-all duration-200',
+          isHeroCard ? 'md:col-span-2' : 'md:col-span-1',
+        ]}
+      >
+        <div class:list={['overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800', isHeroCard ? 'h-52 sm:h-60' : 'h-44']}>
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            loading="lazy"
+            class="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 flex-col justify-between p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {project.title}
+              </h3>
+              <span class="shrink-0 text-xs font-mono text-slate-400 dark:text-slate-500">
+                {project.year}
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
+              {project.description}
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              {project.tags.slice(0, 3).map((tag) => (
+                <span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+              {project.links.map((link) => {
+                const isExternal = link.href.startsWith('http');
+                return (
+                  <a
+                    href={link.href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors"
+                  >
+                    {link.type === 'github' && <Github class="h-3.5 w-3.5" />}
+                    {link.type === 'model' && <Sparkles class="h-3.5 w-3.5" />}
+                    {link.type === 'paper' && <FileText class="h-3.5 w-3.5" />}
+                    {link.type === 'demo' && <Play class="h-3.5 w-3.5" />}
+                    <span>{link.label}</span>
+                    {isExternal && <ExternalLink class="h-3 w-3 opacity-70" />}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>

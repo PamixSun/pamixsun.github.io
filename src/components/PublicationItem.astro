@@ -1,0 +1,126 @@
+---
+import type { Publication } from '../data/publications';
+import { FileText, Code2, ExternalLink, Copy, Check } from 'lucide-astro';
+
+interface Props {
+  pub: Publication;
+  index?: number;
+}
+
+const { pub, index } = Astro.props;
+
+// Highlight Xu Sun in author list
+const formattedAuthors = pub.authors.replace(
+  /(Xu Sun\*?)/g,
+  '<strong class="font-semibold text-slate-900 dark:text-white">$1</strong>'
+);
+---
+
+<li class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 p-4 sm:p-5 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+  <div class="flex flex-col gap-2">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+        {index !== undefined && (
+          <span class="mr-1.5 font-mono text-xs text-slate-400 dark:text-slate-500">[{index}]</span>
+        )}
+        {pub.url ? (
+          <a
+            href={pub.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          >
+            {pub.title}
+          </a>
+        ) : (
+          pub.title
+        )}
+      </h3>
+      <span class="shrink-0 rounded-md bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 text-xs font-mono font-medium text-indigo-700 dark:text-indigo-300">
+        {pub.year}
+      </span>
+    </div>
+
+    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" set:html={formattedAuthors} />
+
+    <p class="text-sm italic text-slate-500 dark:text-slate-400">
+      {pub.venue}
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2 pt-1.5">
+      {pub.pdf && (
+        <a
+          href={pub.pdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 px-2.5 py-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors"
+        >
+          <FileText class="h-3.5 w-3.5" />
+          PDF
+        </a>
+      )}
+      {pub.code && (
+        <a
+          href={pub.code}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
+        >
+          <Code2 class="h-3.5 w-3.5" />
+          Code
+        </a>
+      )}
+      {pub.url && (
+        <a
+          href={pub.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          <ExternalLink class="h-3.5 w-3.5" />
+          Publisher
+        </a>
+      )}
+      <button
+        type="button"
+        data-bibtex={pub.bibtex}
+        class="bibtex-copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-600 dark:hover:border-indigo-700 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+      >
+        <Copy class="h-3.5 w-3.5 copy-icon" />
+        <Check class="h-3.5 w-3.5 check-icon hidden text-emerald-500" />
+        <span class="btn-label">BibTeX</span>
+      </button>
+    </div>
+  </div>
+</li>
+
+<script is:inline>
+  if (!window.__bibtexListenerAttached) {
+    window.__bibtexListenerAttached = true;
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('.bibtex-copy-btn');
+      if (!btn) return;
+      const bibtex = btn.getAttribute('data-bibtex');
+      if (!bibtex) return;
+
+      try {
+        await navigator.clipboard.writeText(bibtex);
+        const copyIcon = btn.querySelector('.copy-icon');
+        const checkIcon = btn.querySelector('.check-icon');
+        const label = btn.querySelector('.btn-label');
+
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        if (label) label.textContent = 'Copied!';
+
+        setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+          if (label) label.textContent = 'BibTeX';
+        }, 1800);
+      } catch (err) {
+        console.error('Failed to copy BibTeX:', err);
+      }
+    });
+  }
+</script>

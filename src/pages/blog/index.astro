@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { Rss } from 'lucide-astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
+---
+
+<BaseLayout
+  title="Blog"
+  description="Technical articles, demos, and research notes on AI engineering, computer vision, and statistical learning."
+>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        Blog
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400">
+        Articles, interactive demos, and reading lists on AI, medical vision, and algorithms.
+      </p>
+    </div>
+
+    <a
+      href="/rss.xml"
+      class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
+    >
+      <Rss class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+      RSS Feed
+    </a>
+  </div>
+
+  <!-- Tag Filter Pills -->
+  <div class="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter posts by tag">
+    <button
+      type="button"
+      data-tag="all"
+      class="tag-filter-btn rounded-full px-3.5 py-1.5 text-xs font-medium bg-indigo-600 text-white transition-colors cursor-pointer"
+    >
+      All ({posts.length})
+    </button>
+    {allTags.map((tag) => (
+      <button
+        type="button"
+        data-tag={tag.toLowerCase()}
+        class="tag-filter-btn rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors cursor-pointer"
+      >
+        #{tag}
+      </button>
+    ))}
+  </div>
+
+  <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {posts.map((post) => (
+      <div
+        class="post-item"
+        data-tags={post.data.tags.map((t) => t.toLowerCase()).join(',')}
+      >
+        <PostCard post={post} />
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.tag-filter-btn');
+    const items = document.querySelectorAll('.post-item');
+
+    const activeClasses = ['bg-indigo-600', 'text-white', 'border-transparent'];
+    const inactiveClasses = [
+      'bg-white',
+      'dark:bg-slate-900',
+      'text-slate-700',
+      'dark:text-slate-300',
+      'border',
+      'border-slate-200',
+      'dark:border-slate-800',
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-tag') || 'all';
+
+        buttons.forEach((b) => {
+          b.classList.remove(...activeClasses);
+          b.classList.add(...inactiveClasses);
+        });
+        btn.classList.remove(...inactiveClasses);
+        btn.classList.add(...activeClasses);
+
+        items.forEach((item) => {
+          const tags = (item.getAttribute('data-tags') || '').split(',');
+          if (selected === 'all' || tags.includes(selected)) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  })();
+</script>

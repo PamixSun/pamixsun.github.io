@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoProjects from '../components/BentoProjects.astro';
+import { PROJECTS } from '../data/projects';
+---
+
+<BaseLayout
+  title="Work & Projects"
+  description="Selected AI engineering projects, autonomous agent systems, 3D multimodal pipelines, and open-source tools by Xu Sun."
+>
+  <div class="max-w-2xl mb-10">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+      Work &amp; Projects
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+      A showcase of autonomous AI agent architectures, multimodal 3D systems, open-weight medical vision models, and statistical analysis tools.
+    </p>
+  </div>
+
+  <BentoProjects projects={PROJECTS} bento={true} />
+</BaseLayout>

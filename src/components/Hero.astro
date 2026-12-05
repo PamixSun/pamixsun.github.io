@@ -1,0 +1,98 @@
+---
+import { SITE } from '../config/site';
+import { ArrowRight, Github, GraduationCap, Sparkles, Mail } from 'lucide-astro';
+---
+
+<section class="py-12 md:py-16">
+  <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8 md:gap-12">
+    <div class="max-w-2xl space-y-5">
+      <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/50 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+        <Sparkles class="h-3.5 w-3.5" />
+        <span>{SITE.role}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+        Hi, I'm <span class="text-indigo-600 dark:text-indigo-400">Xu Sun</span>.
+        <span class="block mt-1 text-slate-700 dark:text-slate-300 text-2xl sm:text-3xl lg:text-4xl font-semibold">
+          Building Autonomous AI Agents, 3D Multimodal Systems &amp; Medical Vision.
+        </span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        I am an AI Engineer and Researcher specializing in agentic workflows, multimodal 3D digital humans, and medical image analysis—bridging foundational research (20+ peer-reviewed papers) with production-grade systems.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href="/work"
+          class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 transition-colors"
+        >
+          Explore Work
+          <ArrowRight class="h-4 w-4" />
+        </a>
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+        >
+          Read Blog
+        </a>
+        <a
+          href="/discussions"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+        >
+          Community Hub
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2 text-sm text-slate-600 dark:text-slate-400">
+        <a
+          href={SITE.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          <Github class="h-4 w-4" />
+          GitHub
+        </a>
+        <a
+          href={SITE.socials.huggingface}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          <Sparkles class="h-4 w-4" />
+          Hugging Face
+        </a>
+        <a
+          href={SITE.socials.scholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          <GraduationCap class="h-4 w-4" />
+          Google Scholar
+        </a>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          <Mail class="h-4 w-4" />
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="shrink-0">
+      <div class="relative">
+        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-indigo-500/30 to-sky-500/30 blur-lg"></div>
+        <img
+          src={SITE.avatar}
+          alt={SITE.author}
+          width="160"
+          height="160"
+          class="relative h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 rounded-3xl object-cover border-2 border-white dark:border-slate-800 shadow-lg"
+        />
+      </div>
+    </div>
+  </div>
+</section>

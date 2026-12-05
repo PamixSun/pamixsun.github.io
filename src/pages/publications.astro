@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { PUBLICATIONS } from '../data/publications';
+import { SITE } from '../config/site';
+import { GraduationCap } from 'lucide-astro';
+
+const journals = PUBLICATIONS.filter((p) => p.type === 'journal');
+const conferences = PUBLICATIONS.filter((p) => p.type === 'conference');
+---
+
+<BaseLayout
+  title="Publications"
+  description="Peer-reviewed journal and conference publications by Xu Sun in medical image analysis, computer vision, and statistical signal processing."
+>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+        Publications
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        {journals.length} journal articles and {conferences.length} conference papers. Click <span class="font-medium text-slate-900 dark:text-slate-200">BibTeX</span> on any entry to copy its citation.
+      </p>
+    </div>
+
+    <a
+      href={SITE.socials.scholar}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
+    >
+      <GraduationCap class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+      Google Scholar
+    </a>
+  </div>
+
+  <section class="mb-14">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-5 pb-2 border-b border-slate-200 dark:border-slate-800">
+      Journal Articles ({journals.length})
+    </h2>
+    <ul class="space-y-4">
+      {journals.map((pub, idx) => (
+        <PublicationItem pub={pub} index={idx + 1} />
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-5 pb-2 border-b border-slate-200 dark:border-slate-800">
+      Conference Papers ({conferences.length})
+    </h2>
+    <ul class="space-y-4">
+      {conferences.map((pub, idx) => (
+        <PublicationItem pub={pub} index={idx + 1} />
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { ArrowLeft } from 'lucide-astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tagMap = new Map<string, { displayName: string; posts: typeof posts }>();
+
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const key = tag.toLowerCase();
+      if (!tagMap.has(key)) {
+        tagMap.set(key, { displayName: tag, posts: [] });
+      }
+      tagMap.get(key)!.posts.push(post);
+    }
+  }
+
+  return Array.from(tagMap.entries()).map(([key, value]) => ({
+    params: { tag: key },
+    props: {
+      tagName: value.displayName,
+      posts: value.posts.sort(
+        (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+      ),
+    },
+  }));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Posts tagged #${tagName}`}
+  description={`All blog posts tagged with #${tagName}.`}
+>
+  <div class="mb-6">
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+    >
+      <ArrowLeft class="h-4 w-4" />
+      All Blog Posts
+    </a>
+  </div>
+
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+      Tag: <span class="text-indigo-600 dark:text-indigo-400">#{tagName}</span>
+    </h1>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} found.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {posts.map((post) => (
+      <PostCard post={post} />
+    ))}
+  </div>
+</BaseLayout>

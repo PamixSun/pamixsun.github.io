@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  body {
+    @apply bg-[#fafaf9] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300 transition-colors duration-200;
+  }
+}
+
+/* Shiki dual-theme support */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Subtle prose refinements */
+.prose pre {
+  @apply rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm;
+}
+
+.prose code:not(pre code) {
+  @apply rounded-md bg-slate-100 dark:bg-slate-800/80 px-1.5 py-0.5 text-[0.875em] font-medium text-indigo-700 dark:text-indigo-300 before:content-none after:content-none;
+}
+
+.prose img {
+  @apply rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mx-auto;
+}

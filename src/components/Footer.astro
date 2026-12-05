@@ -1,0 +1,29 @@
+---
+import { SITE } from '../config/site';
+import { Rss } from 'lucide-astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-950/50">
+  <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 py-8 sm:px-6 lg:px-8 text-sm text-slate-600 dark:text-slate-400">
+    <p>
+      &copy; {year} {SITE.author}. Built with Astro &amp; Tailwind CSS.
+    </p>
+    <div class="flex flex-wrap items-center gap-5">
+      <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        GitHub
+      </a>
+      <a href={SITE.socials.huggingface} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        Hugging Face
+      </a>
+      <a href={SITE.socials.scholar} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        Google Scholar
+      </a>
+      <a href="/rss.xml" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        <Rss class="h-3.5 w-3.5" />
+        RSS
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,65 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  mapping?: 'pathname' | 'specific';
+  term?: string;
+}
+
+const { mapping = 'pathname', term } = Astro.props;
+const isConfigured =
+  !SITE.giscus.repoId.startsWith('REPLACE_') &&
+  !SITE.giscus.categoryId.startsWith('REPLACE_');
+---
+
+<section class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+    Discussion &amp; Comments
+  </h2>
+  {!isConfigured && (
+    <div class="mb-6 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-4 text-sm text-amber-800 dark:text-amber-200">
+      Giscus is wired up and ready. Enable GitHub Discussions on <code class="font-mono">PamixSun/pamixsun.github.io</code> and paste your <code class="font-mono">repoId</code> and <code class="font-mono">categoryId</code> into <code class="font-mono">src/config/site.ts</code> to activate live comments.
+    </div>
+  )}
+  <div class="giscus"></div>
+</section>
+
+<script is:inline define:vars={{ giscus: SITE.giscus, mapping, term }}>
+  function loadGiscus() {
+    const container = document.querySelector('.giscus');
+    if (!container || container.hasChildNodes()) return;
+
+    const isDark = document.documentElement.classList.contains('dark');
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', giscus.repo);
+    script.setAttribute('data-repo-id', giscus.repoId);
+    script.setAttribute('data-category', giscus.category);
+    script.setAttribute('data-category-id', giscus.categoryId);
+    script.setAttribute('data-mapping', mapping);
+    if (term) script.setAttribute('data-term', term);
+    script.setAttribute('data-strict', '1');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', isDark ? 'dark_dimmed' : 'light');
+    script.setAttribute('data-lang', 'en');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    container.appendChild(script);
+  }
+
+  loadGiscus();
+
+  const observer = new MutationObserver(() => {
+    const isDark = document.documentElement.classList.contains('dark');
+    const iframe = document.querySelector('iframe.giscus-frame');
+    if (iframe?.contentWindow) {
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: isDark ? 'dark_dimmed' : 'light' } } },
+        'https://giscus.app'
+      );
+    }
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+</script>

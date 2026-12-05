@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import Giscus from '../components/Giscus.astro';
+import { calculateReadingTime } from '../utils/readingTime';
+import { ArrowLeft, Calendar, Clock } from 'lucide-astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const readingTime = calculateReadingTime(post.body);
+const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.heroImage}
+>
+  <div class="mb-8">
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+    >
+      <ArrowLeft class="h-4 w-4" />
+      Back to Blog
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-10">
+    <article class="min-w-0">
+      <header class="mb-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400 mb-3">
+          <time datetime={post.data.pubDate.toISOString()} class="inline-flex items-center gap-1.5">
+            <Calendar class="h-4 w-4" />
+            {formattedDate}
+          </time>
+          <span>&middot;</span>
+          <span class="inline-flex items-center gap-1.5">
+            <Clock class="h-4 w-4" />
+            {readingTime}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+          {post.data.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+          {post.data.description}
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <a
+              href={`/blog/tags/${encodeURIComponent(tag.toLowerCase())}`}
+              class="inline-flex items-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      </header>
+
+      <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline">
+        <slot />
+      </div>
+
+      <Giscus mapping="pathname" />
+    </article>
+
+    <TableOfContents headings={headings} />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  // Add copy button to all code blocks
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-wrapper')) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper relative group';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Copy';
+    btn.className =
+      'absolute right-3 top-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer';
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.innerText || pre.innerText;
+      await navigator.clipboard.writeText(code);
+      btn.textContent = 'Copied!';
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+      }, 1500);
+    });
+    wrapper.appendChild(btn);
+  });
+</script>

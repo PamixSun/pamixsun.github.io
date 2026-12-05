@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Giscus from '../components/Giscus.astro';
+import { MessageSquare } from 'lucide-astro';
+---
+
+<BaseLayout
+  title="Discussions"
+  description="Community Q&A, research feedback, and open discussions powered by GitHub Discussions."
+>
+  <div class="max-w-3xl">
+    <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/50 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 mb-4">
+      <MessageSquare class="h-3.5 w-3.5" />
+      <span>Community Hub</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+      Discussions &amp; Q&amp;A
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+      Have a question about my papers, open-source tools, AI agent architectures, or medical vision models? Start a thread below using your GitHub account.
+    </p>
+
+    <Giscus mapping="specific" term="General Community Discussions" />
+  </div>
+</BaseLayout>
