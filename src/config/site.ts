@@ -12,7 +12,7 @@ export const SITE = {
   role: 'AI Engineer & Researcher',
   email: 'pamixsun@gmail.com',
   siteUrl: 'https://pamixsun.github.io',
-  avatar: '/assets/images/mugshot.png',
+  avatar: '/assets/images/avatar-cartoon.jpg',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Work', href: '/work' },
