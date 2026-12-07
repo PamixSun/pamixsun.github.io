@@ -7,7 +7,7 @@ import ShareButtons from '../components/ShareButtons.astro';
 import Giscus from '../components/Giscus.astro';
 import { SITE } from '../config/site';
 import { calculateReadingTime } from '../utils/readingTime';
-import { ArrowLeft, Calendar, Clock } from 'lucide-astro';
+import { ArrowLeft, Calendar, Clock, Eye } from 'lucide-astro';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -65,6 +65,15 @@ const formattedUpdatedDate = post.data.updatedDate?.toLocaleDateString('en-US', 
             <Clock class="h-4 w-4" />
             {readingTime}
           </span>
+          {SITE.analytics.goatcounterCode && (
+            <>
+              <span>&middot;</span>
+              <span id="post-view-count" class="inline-flex items-center gap-1.5">
+                <Eye class="h-4 w-4" />
+                <span id="post-view-text">— views</span>
+              </span>
+            </>
+          )}
         </div>
 
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
@@ -104,7 +113,38 @@ const formattedUpdatedDate = post.data.updatedDate?.toLocaleDateString('en-US', 
   </div>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ goatcounterCode: SITE.analytics.goatcounterCode }}>
+  // Fetch live GoatCounter view count for this post
+  (async function () {
+    const viewText = document.getElementById('post-view-text');
+    if (!viewText || !goatcounterCode) return;
+
+    const rawPath = window.location.pathname;
+    const altPath = rawPath.endsWith('/') ? rawPath.slice(0, -1) : `${rawPath}/`;
+
+    async function fetchCount(path) {
+      const res = await fetch(
+        `https://${goatcounterCode}.goatcounter.com/counter/${encodeURIComponent(path)}.json`
+      );
+      if (!res.ok) return null;
+      return res.json();
+    }
+
+    try {
+      let data = await fetchCount(rawPath);
+      if (!data && altPath) {
+        data = await fetchCount(altPath);
+      }
+      if (data && data.count !== undefined) {
+        viewText.textContent = `${data.count} views`;
+      } else {
+        viewText.textContent = '0 views';
+      }
+    } catch {
+      viewText.textContent = '0 views';
+    }
+  })();
+
   // Add copy button to all code blocks
   document.querySelectorAll('.prose pre').forEach((pre) => {
     if (pre.parentElement?.classList.contains('code-wrapper')) return;
