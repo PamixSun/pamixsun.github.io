@@ -17,6 +17,23 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'ha-johari-matrix',
+    title: 'The HA-Johari Matrix',
+    description:
+      'A first-principles 2×2 mental model for human–AI collaboration—turning LLMs from generic assistants into genuine discovery partners.',
+    tags: ['Mental Models', 'AI Engineering', 'LLMs'],
+    thumbnail: '/images/ha-johari/image-en.jpeg',
+    featured: true,
+    year: '2026',
+    links: [
+      {
+        label: 'Read Article',
+        href: '/blog/ha-johari-framework',
+        type: 'paper',
+      },
+    ],
+  },
+  {
     id: 'autonomous-ai-agents',
     title: 'Autonomous AI Agents & LLM-Wiki',
     description:
