@@ -34,40 +34,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'autonomous-ai-agents',
-    title: 'Autonomous AI Agents & LLM-Wiki',
-    description:
-      'Enterprise agentic architecture with standardized MCP/tool-calling protocols, persistent memory, and automated LLM-Wiki knowledge workflows.',
-    tags: ['AI Agents', 'MCP', 'TypeScript'],
-    thumbnail: '/images/projects/agents.svg',
-    featured: true,
-    year: '2025–Present',
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/PamixSun',
-        type: 'github',
-      },
-    ],
-  },
-  {
-    id: '3d-digital-human',
-    title: '3D Digital Human & Talking-Head Pipeline',
-    description:
-      'End-to-end multimodal script-to-video and real-time 3D character synthesis pipeline combining neural lip-sync, expression control, and TTS.',
-    tags: ['3D Vision', 'Multimodal', 'PyTorch'],
-    thumbnail: '/images/projects/digital-human.svg',
-    featured: true,
-    year: '2024',
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/PamixSun',
-        type: 'github',
-      },
-    ],
-  },
-  {
     id: 'medical-vision-hf',
     title: 'Medical Vision Foundation Models',
     description:
