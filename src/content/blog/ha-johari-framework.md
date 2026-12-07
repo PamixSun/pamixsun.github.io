@@ -133,65 +133,100 @@ Theory is cheap until it survives contact with real constraints. Here is how the
 
 Instead of staying boxed into familiar distributed-systems patterns, he ran a four-turn HA-Johari loop using sanitized production constraints:
 
-**Turn 1 — Inject Q4 (Hard Guardrails, Not Implementation Steps)**
-> **Architect**: I'm trying to eliminate intermittent DB connection-pool exhaustion during 80k QPS traffic spikes. Before proposing solutions, lock in these constraints:
-> 1. Current state: Multi-tier caching and DB sharding are already maxed out. Core order deductions and non-core marketing/points ledger writes contend for the same DB pool and downstream RPC threads.
-> 2. Budget guardrail: Zero budget for new hardware.
-> 3. Business guardrail: Core order deductions must be strongly consistent with zero dropped orders; however, points/raffle ledger writes can tolerate up to 3 seconds of eventual consistency.
-> 4. Failed attempt: Gateway-level 503 rate limiting rejected high-value paying orders and triggered business escalations.
+#### Turn 1 — Inject Q4 (Hard Guardrails, Not Implementation Steps)
+
+> **Architect:**
+>
+> I'm trying to eliminate intermittent DB connection-pool exhaustion during 80k QPS traffic spikes. Before proposing solutions, lock in these constraints:
+>
+> 1. **Current state:** Multi-tier caching and DB sharding are already maxed out. Core order deductions and non-core marketing/points ledger writes contend for the same DB pool and downstream RPC threads.
+> 2. **Budget guardrail:** Zero budget for new hardware.
+> 3. **Business guardrail:** Core order deductions must be strongly consistent with zero dropped orders; however, points/raffle ledger writes can tolerate up to 3 seconds of eventual consistency.
+> 4. **Failed attempt:** Gateway-level 503 rate limiting rejected high-value paying orders and triggered business escalations.
 >
 > Confirm you've internalized these constraints. Do not suggest standard caching or hard rate-limiting.
 
-**Turn 2 — Trigger Q2 (Cross-Domain Structural Analogy)**
-> **Architect**: We've exhausted the standard web-scale playbook. Step outside software engineering—how do **electrical grids (peak shaving)** or **large parcel-sortation hubs during holiday surges** degrade gracefully under a fixed capacity ceiling with a strict "zero lost packages" rule? Translate the underlying mechanism into our architecture.
+#### Turn 2 — Trigger Q2 (Cross-Domain Structural Analogy)
 
-**Turn 3 — Path B Emergence (Q3 → Q2 → Q1: The Crucible)**
-> **AI (Synthesis)**: Parcel hubs don't throw excess packages into the street (your failed 503s). They combine **SLA-tiered lane separation** with **dynamic buffer backpressure**.
-> Given your *3-second delay tolerance + zero-drop* rule, build a **value-tiered dynamic token reservoir**:
-> * Split ingress into a *priority express lane* (core orders) and a *deferrable freight lane* (marketing ledgers).
-> * Monitor DB pool saturation continuously. Above 70%, never drop freight requests—instead, dynamically throttle their release tokens and divert overflow into an in-memory reservoir that drains smoothly across a 3-second window.
-> * Core orders see zero jitter while the 80k QPS spike is flattened within existing hardware limits.
+> **Architect:**
+>
+> We've exhausted the standard web-scale playbook. Step outside software engineering—how do **electrical grids (peak shaving)** or **large parcel-sortation hubs during holiday surges** degrade gracefully under a fixed capacity ceiling with a strict "zero lost packages" rule? Translate the underlying mechanism into our architecture.
 
-**Turn 4 — Path A + Path C (The Spotlight + Live Co-Creation)**
-> **Architect**: Wait—that "dynamic reservoir" just clicked. We already have an underutilized Kafka edge cluster sitting idle during daytime peaks, plus 40% spare RAM on app nodes for a lightweight local RingBuffer micro-batcher. We don't even need new middleware.
+#### Turn 3 — Path B Emergence (Q3 → Q2 → Q1: The Crucible)
+
+> **AI (Synthesis):**
+>
+> Parcel hubs don't throw excess packages into the street (your failed 503s). They combine **SLA-tiered lane separation** with **dynamic buffer backpressure**. Given your *3-second delay tolerance + zero-drop* rule, build a **value-tiered dynamic token reservoir**:
+>
+> - Split ingress into a *priority express lane* (core orders) and a *deferrable freight lane* (marketing ledgers).
+> - Monitor DB pool saturation continuously. Above 70%, never drop freight requests—instead, dynamically throttle their release tokens and divert overflow into an in-memory reservoir that drains smoothly across a 3-second window.
+> - Core orders see zero jitter while the 80k QPS spike is flattened within existing hardware limits.
+
+#### Turn 4 — Path A + Path C (The Spotlight + Live Co-Creation)
+
+> **Architect:**
+>
+> Wait—that "dynamic reservoir" just clicked. We already have an underutilized Kafka edge cluster sitting idle during daytime peaks, plus 40% spare RAM on app nodes for a lightweight local RingBuffer micro-batcher. We don't even need new middleware.
+>
 > Before we commit, run an **epistemic boundary check**: list what is solid in this design, what still rests on unverified assumptions (e.g., data loss on sudden node crash before flush), and let's design the fallback together.
 
 *(Here, the architect's sudden recall of idle infrastructure is **Path A**; the ensuing back-and-forth on crash-recovery—co-deriving a local RingBuffer paired with a lightweight WAL spillover into the idle Kafka cluster—crystallizes live as a **Path C** breakthrough.)*
 
-**Outcome**: Four turns later, a lightweight *tiered backpressure + idle-queue reuse* design—one neither party held at Turn 1—shipped in two weeks at one-third the originally projected cost, with zero peak meltdowns.
+**Outcome:** Four turns later, a lightweight *tiered backpressure + idle-queue reuse* design—one neither party held at Turn 1—shipped in two weeks at one-third the originally projected cost, with zero peak meltdowns.
 
 ### Case 2: The Growth PM Reversing Generic AI Slop (Reclaiming Q4)
 
-**Setup**: A growth PM needs an anniversary re-engagement campaign for lapsed customers.
+**Setup:** A growth PM needs an anniversary re-engagement campaign for lapsed customers.
 
-**The Hands-Off Opening (Leaving Q4 Empty)**
-> **PM**: Write a creative anniversary re-engagement campaign for lapsed users to boost retention.
+#### The Hands-Off Opening (Leaving Q4 Empty)
+
+> **PM:**
 >
-> **AI (Predictable Slop)**: *Theme: "Celebrate With Us!" — 1. Send a $30-off coupon; 2. Launch a "refer 3 friends for cash" poster; 3. Run a 7-day community check-in prize pool; 4. Blast promotional SMS 3 days prior.*
+> Write a creative anniversary re-engagement campaign for lapsed users to boost retention.
+
+> **AI (Predictable Slop):**
+>
+> *Theme: "Celebrate With Us!"*
+>
+> 1. Send a $30-off coupon.
+> 2. Launch a "refer 3 friends for cash" poster.
+> 3. Run a 7-day community check-in prize pool.
+> 4. Blast promotional SMS 3 days prior.
 
 Polished, fluent, and completely unshippable: the team has zero subsidy budget, high-LTV users ignore discount coupons, and bulk SMS open rates are dead.
 
-**The HA-Johari Reset (Reverse Interview + Context Four-Pack)**
+#### The HA-Johari Reset (Reverse Interview + Context Four-Pack)
 
-**Turn 1 — Pull Q4 Out via Reverse Interview**
-> **PM**: I'm designing an anniversary re-engagement campaign for lapsed users. Before drafting anything, act as a skeptical VP of Growth and ask me the 3 sharpest questions about our audience, budget guardrails, proprietary assets, and past channel failures—with your default assumption for each so I can quickly correct you.
+#### Turn 1 — Pull Q4 Out via Reverse Interview
+
+> **PM:**
+>
+> I'm designing an anniversary re-engagement campaign for lapsed users. Before drafting anything, act as a skeptical VP of Growth and ask me the 3 sharpest questions about our audience, budget guardrails, proprietary assets, and past channel failures—with your default assumption for each so I can quickly correct you.
 
 *(The model immediately probes dormancy length, LTV tier, incentive budget ceiling, owned data/perks, and historical channel performance.)*
 
-**Turn 2 — Populate Q4**
-> **PM**: Correcting your defaults with our real constraints:
-> 1. **Audience**: High-LTV customers dormant for >90 days; price-insensitive and immune to small discounts.
-> 2. **Hard guardrail**: Zero cash or coupon budget.
-> 3. **Proprietary assets**: We hold a full year of rich usage telemetry for each customer, plus two zero-marginal-cost perks (early beta access + priority support lane).
-> 4. **Past failure**: Bulk promotional SMS had a <1.2% open rate and spiked unsubscribes.
+#### Turn 2 — Populate Q4
+
+> **PM:**
+>
+> Correcting your defaults with our real constraints:
+>
+> 1. **Audience:** High-LTV customers dormant for >90 days; price-insensitive and immune to small discounts.
+> 2. **Hard guardrail:** Zero cash or coupon budget.
+> 3. **Proprietary assets:** We hold a full year of rich usage telemetry for each customer, plus two zero-marginal-cost perks (early beta access + priority support lane).
+> 4. **Past failure:** Bulk promotional SMS had a <1.2% open rate and spiked unsubscribes.
 >
 > Rebuild the campaign strictly within these constraints and draft the opening touchpoint.
 
-**Turn 3 — High-Signal Q1 Delivery**
-> **AI (Grounded Output)**: With zero cash budget and rich historical telemetry, drop discounting entirely and pull two psychological levers: **earned legacy (sunk-value recall)** and **status exclusivity**.
-> 1. **Hook (No Bulk SMS)**: Send an in-app / direct personalized card—no mention of "promotion"—delivering a *"Your Year in Review"* micro-report (e.g., *"You completed 42 deep projects here last year—top 4% of peers"*).
-> 2. **Zero-Cost Reward Loop**: Unlock a *"Founding Contributor"* badge at the bottom of the report that grants 30 days of priority support + early access to next week's flagship release.
-> 3. **Opening Copy**: *"[Name], your anniversary archive is ready. Your 42 milestones from the past year are still on the board—and we've reserved a Founding Member badge plus early access to next week's release for you. View your profile →"*
+#### Turn 3 — High-Signal Q1 Delivery
+
+> **AI (Grounded Output):**
+>
+> With zero cash budget and rich historical telemetry, drop discounting entirely and pull two psychological levers: **earned legacy (sunk-value recall)** and **status exclusivity**.
+>
+> 1. **Hook (No Bulk SMS):** Send an in-app / direct personalized card—no mention of "promotion"—delivering a *"Your Year in Review"* micro-report (e.g., *"You completed 42 deep projects here last year—top 4% of peers"*).
+> 2. **Zero-Cost Reward Loop:** Unlock a *"Founding Contributor"* badge at the bottom of the report that grants 30 days of priority support + early access to next week's flagship release.
+> 3. **Opening Copy:** *"[Name], your anniversary archive is ready. Your 42 milestones from the past year are still on the board—and we've reserved a Founding Member badge plus early access to next week's release for you. View your profile →"*
 
 Same model. Same day. The only variable that changed was refusing to abdicate Quadrant IV.
 
