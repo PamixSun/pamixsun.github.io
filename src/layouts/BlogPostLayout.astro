@@ -22,6 +22,11 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
+const formattedUpdatedDate = post.data.updatedDate?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 ---
 
 <BaseLayout
@@ -47,6 +52,14 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
             <Calendar class="h-4 w-4" />
             {formattedDate}
           </time>
+          {formattedUpdatedDate && (
+            <>
+              <span>&middot;</span>
+              <span class="text-indigo-600 dark:text-indigo-400 font-medium">
+                Updated {formattedUpdatedDate}
+              </span>
+            </>
+          )}
           <span>&middot;</span>
           <span class="inline-flex items-center gap-1.5">
             <Clock class="h-4 w-4" />
