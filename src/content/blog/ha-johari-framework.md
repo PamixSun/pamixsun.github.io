@@ -80,7 +80,9 @@ Two practical boundaries matter in real enterprise settings:
 **The practical shortcut: Reverse Interviewing.**
 Most people omit critical context not out of laziness, but because of the curse of knowledge—you don't always know *what you know* that matters to the model. Flip the direction of inquiry at the start of a session, and ask for default assumptions so replying takes seconds:
 
-> *"I need to solve [Task X]. Before proposing any solution, ask me the 3 highest-leverage clarifying questions about constraints, existing assets, and acceptance criteria—and include your default assumption for each so I can quickly confirm or correct."*
+```text
+I need to solve [Task X]. Before proposing any solution, ask me the 3 highest-leverage clarifying questions about constraints, existing assets, and acceptance criteria—and include your default assumption for each so I can quickly confirm or correct.
+```
 
 This uses the model's Quadrant II breadth to pull Quadrant IV out of your head with minimal friction.
 
@@ -135,40 +137,52 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 
 #### Turn 1 — Inject Q4 (Hard Guardrails, Not Implementation Steps)
 
-> **Architect:**
->
-> I'm trying to eliminate intermittent DB connection-pool exhaustion during 80k QPS traffic spikes. Before proposing solutions, lock in these constraints:
->
-> 1. **Current state:** Multi-tier caching and DB sharding are already maxed out. Core order deductions and non-core marketing/points ledger writes contend for the same DB pool and downstream RPC threads.
-> 2. **Budget guardrail:** Zero budget for new hardware.
-> 3. **Business guardrail:** Core order deductions must be strongly consistent with zero dropped orders; however, points/raffle ledger writes can tolerate up to 3 seconds of eventual consistency.
-> 4. **Failed attempt:** Gateway-level 503 rate limiting rejected high-value paying orders and triggered business escalations.
->
-> Confirm you've internalized these constraints. Do not suggest standard caching or hard rate-limiting.
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+    Prompt &middot; Architect
+  </div>
+  <p>I'm trying to eliminate intermittent DB connection-pool exhaustion during 80k QPS traffic spikes. Before proposing solutions, lock in these constraints:</p>
+  <ol class="list-decimal pl-5 space-y-1.5">
+    <li><strong>Current state:</strong> Multi-tier caching and DB sharding are already maxed out. Core order deductions and non-core marketing/points ledger writes contend for the same DB pool and downstream RPC threads.</li>
+    <li><strong>Budget guardrail:</strong> Zero budget for new hardware.</li>
+    <li><strong>Business guardrail:</strong> Core order deductions must be strongly consistent with zero dropped orders; however, points/raffle ledger writes can tolerate up to 3 seconds of eventual consistency.</li>
+    <li><strong>Failed attempt:</strong> Gateway-level 503 rate limiting rejected high-value paying orders and triggered business escalations.</li>
+  </ol>
+  <p>Confirm you've internalized these constraints. Do not suggest standard caching or hard rate-limiting.</p>
+</div>
 
 #### Turn 2 — Trigger Q2 (Cross-Domain Structural Analogy)
 
-> **Architect:**
->
-> We've exhausted the standard web-scale playbook. Step outside software engineering—how do **electrical grids (peak shaving)** or **large parcel-sortation hubs during holiday surges** degrade gracefully under a fixed capacity ceiling with a strict "zero lost packages" rule? Translate the underlying mechanism into our architecture.
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+    Prompt &middot; Architect
+  </div>
+  <p>We've exhausted the standard web-scale playbook. Step outside software engineering—how do <strong>electrical grids (peak shaving)</strong> or <strong>large parcel-sortation hubs during holiday surges</strong> degrade gracefully under a fixed capacity ceiling with a strict "zero lost packages" rule? Translate the underlying mechanism into our architecture.</p>
+</div>
 
 #### Turn 3 — Path B Emergence (Q3 → Q2 → Q1: The Crucible)
 
-> **AI (Synthesis):**
->
-> Parcel hubs don't throw excess packages into the street (your failed 503s). They combine **SLA-tiered lane separation** with **dynamic buffer backpressure**. Given your *3-second delay tolerance + zero-drop* rule, build a **value-tiered dynamic token reservoir**:
->
-> - Split ingress into a *priority express lane* (core orders) and a *deferrable freight lane* (marketing ledgers).
-> - Monitor DB pool saturation continuously. Above 70%, never drop freight requests—instead, dynamically throttle their release tokens and divert overflow into an in-memory reservoir that drains smoothly across a 3-second window.
-> - Core orders see zero jitter while the 80k QPS spike is flattened within existing hardware limits.
+<div class="not-prose my-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3 shadow-xs">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-violet-100 dark:bg-violet-950/70 px-2 py-0.5 text-xs font-semibold text-violet-800 dark:text-violet-300">
+    AI &middot; Synthesis
+  </div>
+  <p>Parcel hubs don't throw excess packages into the street (your failed 503s). They combine <strong>SLA-tiered lane separation</strong> with <strong>dynamic buffer backpressure</strong>. Given your <em>3-second delay tolerance + zero-drop</em> rule, build a <strong>value-tiered dynamic token reservoir</strong>:</p>
+  <ul class="list-disc pl-5 space-y-1.5">
+    <li>Split ingress into a <em>priority express lane</em> (core orders) and a <em>deferrable freight lane</em> (marketing ledgers).</li>
+    <li>Monitor DB pool saturation continuously. Above 70%, never drop freight requests—instead, dynamically throttle their release tokens and divert overflow into an in-memory reservoir that drains smoothly across a 3-second window.</li>
+    <li>Core orders see zero jitter while the 80k QPS spike is flattened within existing hardware limits.</li>
+  </ul>
+</div>
 
 #### Turn 4 — Path A + Path C (The Spotlight + Live Co-Creation)
 
-> **Architect:**
->
-> Wait—that "dynamic reservoir" just clicked. We already have an underutilized Kafka edge cluster sitting idle during daytime peaks, plus 40% spare RAM on app nodes for a lightweight local RingBuffer micro-batcher. We don't even need new middleware.
->
-> Before we commit, run an **epistemic boundary check**: list what is solid in this design, what still rests on unverified assumptions (e.g., data loss on sudden node crash before flush), and let's design the fallback together.
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+    Prompt &middot; Architect
+  </div>
+  <p>Wait—that "dynamic reservoir" just clicked. We already have an underutilized Kafka edge cluster sitting idle during daytime peaks, plus 40% spare RAM on app nodes for a lightweight local RingBuffer micro-batcher. We don't even need new middleware.</p>
+  <p>Before we commit, run an <strong>epistemic boundary check</strong>: list what is solid in this design, what still rests on unverified assumptions (e.g., data loss on sudden node crash before flush), and let's design the fallback together.</p>
+</div>
 
 *(Here, the architect's sudden recall of idle infrastructure is **Path A**; the ensuing back-and-forth on crash-recovery—co-deriving a local RingBuffer paired with a lightweight WAL spillover into the idle Kafka cluster—crystallizes live as a **Path C** breakthrough.)*
 
@@ -180,18 +194,26 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 
 #### The Hands-Off Opening (Leaving Q4 Empty)
 
-> **PM:**
->
-> Write a creative anniversary re-engagement campaign for lapsed users to boost retention.
-
-> **AI (Predictable Slop):**
->
-> *Theme: "Celebrate With Us!"*
->
-> 1. Send a $30-off coupon.
-> 2. Launch a "refer 3 friends for cash" poster.
-> 3. Run a 7-day community check-in prize pool.
-> 4. Blast promotional SMS 3 days prior.
+<div class="not-prose my-4 space-y-3">
+  <div class="rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
+    <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+      Prompt &middot; PM
+    </div>
+    <p>Write a creative anniversary re-engagement campaign for lapsed users to boost retention.</p>
+  </div>
+  <div class="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-2.5">
+    <div class="inline-flex items-center gap-1.5 rounded-md bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 text-xs font-semibold text-rose-800 dark:text-rose-200">
+      AI &middot; Predictable Slop
+    </div>
+    <p><em>Theme: "Celebrate With Us!"</em></p>
+    <ol class="list-decimal pl-5 space-y-1">
+      <li>Send a $30-off coupon.</li>
+      <li>Launch a "refer 3 friends for cash" poster.</li>
+      <li>Run a 7-day community check-in prize pool.</li>
+      <li>Blast promotional SMS 3 days prior.</li>
+    </ol>
+  </div>
+</div>
 
 Polished, fluent, and completely unshippable: the team has zero subsidy budget, high-LTV users ignore discount coupons, and bulk SMS open rates are dead.
 
@@ -199,34 +221,44 @@ Polished, fluent, and completely unshippable: the team has zero subsidy budget, 
 
 #### Turn 1 — Pull Q4 Out via Reverse Interview
 
-> **PM:**
->
-> I'm designing an anniversary re-engagement campaign for lapsed users. Before drafting anything, act as a skeptical VP of Growth and ask me the 3 sharpest questions about our audience, budget guardrails, proprietary assets, and past channel failures—with your default assumption for each so I can quickly correct you.
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+    Prompt &middot; PM
+  </div>
+  <p>I'm designing an anniversary re-engagement campaign for lapsed users. Before drafting anything, act as a skeptical VP of Growth and ask me the 3 sharpest questions about our audience, budget guardrails, proprietary assets, and past channel failures—with your default assumption for each so I can quickly correct you.</p>
+</div>
 
 *(The model immediately probes dormancy length, LTV tier, incentive budget ceiling, owned data/perks, and historical channel performance.)*
 
 #### Turn 2 — Populate Q4
 
-> **PM:**
->
-> Correcting your defaults with our real constraints:
->
-> 1. **Audience:** High-LTV customers dormant for >90 days; price-insensitive and immune to small discounts.
-> 2. **Hard guardrail:** Zero cash or coupon budget.
-> 3. **Proprietary assets:** We hold a full year of rich usage telemetry for each customer, plus two zero-marginal-cost perks (early beta access + priority support lane).
-> 4. **Past failure:** Bulk promotional SMS had a <1.2% open rate and spiked unsubscribes.
->
-> Rebuild the campaign strictly within these constraints and draft the opening touchpoint.
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
+    Prompt &middot; PM
+  </div>
+  <p>Correcting your defaults with our real constraints:</p>
+  <ol class="list-decimal pl-5 space-y-1.5">
+    <li><strong>Audience:</strong> High-LTV customers dormant for &gt;90 days; price-insensitive and immune to small discounts.</li>
+    <li><strong>Hard guardrail:</strong> Zero cash or coupon budget.</li>
+    <li><strong>Proprietary assets:</strong> We hold a full year of rich usage telemetry for each customer, plus two zero-marginal-cost perks (early beta access + priority support lane).</li>
+    <li><strong>Past failure:</strong> Bulk promotional SMS had a &lt;1.2% open rate and spiked unsubscribes.</li>
+  </ol>
+  <p>Rebuild the campaign strictly within these constraints and draft the opening touchpoint.</p>
+</div>
 
 #### Turn 3 — High-Signal Q1 Delivery
 
-> **AI (Grounded Output):**
->
-> With zero cash budget and rich historical telemetry, drop discounting entirely and pull two psychological levers: **earned legacy (sunk-value recall)** and **status exclusivity**.
->
-> 1. **Hook (No Bulk SMS):** Send an in-app / direct personalized card—no mention of "promotion"—delivering a *"Your Year in Review"* micro-report (e.g., *"You completed 42 deep projects here last year—top 4% of peers"*).
-> 2. **Zero-Cost Reward Loop:** Unlock a *"Founding Contributor"* badge at the bottom of the report that grants 30 days of priority support + early access to next week's flagship release.
-> 3. **Opening Copy:** *"[Name], your anniversary archive is ready. Your 42 milestones from the past year are still on the board—and we've reserved a Founding Member badge plus early access to next week's release for you. View your profile →"*
+<div class="not-prose my-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3 shadow-xs">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+    AI &middot; Grounded Output
+  </div>
+  <p>With zero cash budget and rich historical telemetry, drop discounting entirely and pull two psychological levers: <strong>earned legacy (sunk-value recall)</strong> and <strong>status exclusivity</strong>.</p>
+  <ol class="list-decimal pl-5 space-y-1.5">
+    <li><strong>Hook (No Bulk SMS):</strong> Send an in-app / direct personalized card—no mention of "promotion"—delivering a <em>"Your Year in Review"</em> micro-report (e.g., <em>"You completed 42 deep projects here last year—top 4% of peers"</em>).</li>
+    <li><strong>Zero-Cost Reward Loop:</strong> Unlock a <em>"Founding Contributor"</em> badge at the bottom of the report that grants 30 days of priority support + early access to next week's flagship release.</li>
+    <li><strong>Opening Copy:</strong> <em>"[Name], your anniversary archive is ready. Your 42 milestones from the past year are still on the board—and we've reserved a Founding Member badge plus early access to next week's release for you. View your profile →"</em></li>
+  </ol>
+</div>
 
 Same model. Same day. The only variable that changed was refusing to abdicate Quadrant IV.
 
