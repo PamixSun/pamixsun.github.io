@@ -3,7 +3,9 @@ import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import ShareButtons from '../components/ShareButtons.astro';
 import Giscus from '../components/Giscus.astro';
+import { SITE } from '../config/site';
 import { calculateReadingTime } from '../utils/readingTime';
 import { ArrowLeft, Calendar, Clock } from 'lucide-astro';
 
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { post, headings } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
 const readingTime = calculateReadingTime(post.body);
 const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -74,6 +77,12 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
       <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline">
         <slot />
       </div>
+
+      <ShareButtons
+        title={post.data.title}
+        description={post.data.description}
+        url={canonicalUrl}
+      />
 
       <Giscus mapping="pathname" />
     </article>
