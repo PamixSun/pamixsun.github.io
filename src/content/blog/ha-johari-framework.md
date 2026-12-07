@@ -19,7 +19,7 @@ Even now, with AI coding assistants and agents embedded in daily workflows, most
 
 1. **Underestimating AI's Cross-Domain Leverage (The Insular Expert)**
    This isn't the caricature of a veteran refusing to touch AI. Most senior engineers already use LLMs for boilerplate and debugging. As Addy Osmani recently pointed out in *Your Ambition is Your Agent's Bottleneck*, the real trap is subtler: you hand the model small, safe, tightly scoped chores—and six months later conclude that "AI is only good for small tasks." On the genuinely hard research or architecture problems, domain experts still harbor a quiet assumption: *the model can't possibly match my ten years of scar tissue here.*
-   That assumption misses where AI's true leverage lives. A frontier model doesn't need to be deeper than you in your narrow niche to make you dramatically better—its unfair advantage is **cross-domain synthesis**. If you actually share your hard-won local context with it, it can translate proven mechanisms from adjacent fields directly into your problem space, compounding your own thinking.
+   That assumption misses where AI's true leverage lives. A frontier model doesn't need to be deeper than you in your narrow niche to make you dramatically better—its unfair advantage is **cross-domain synthesis**. Once you bring your hardest problems to the table instead of only safe chores, it can draw on battle-tested mechanisms from adjacent fields and translate them directly into your problem space—breaking your local optimum and compounding your own thinking.
 
 2. **Underestimating Human Agency (The Hands-Off Delegator)**
    The opposite failure mode is equally common: dazzled by how effortlessly models generate code, specs, and decks, people assume complex work no longer requires deep human involvement. Hand over a one-line wish, wait for the magic.
@@ -125,9 +125,9 @@ When you're staring at a problem where neither you nor the model has a clean ans
 3. **Generate Hypotheses + Run Cheap Probes**: Have the model propose 2–3 falsifiable cross-domain hypotheses, then test them cheaply against reality (a sandbox benchmark, a small user cohort, a quick prototype).
 4. **Lock In Gains**: Periodically distill validated insights into a crisp checkpoint summary so the cognitive boundary never regresses.
 
-## 4. Two Real-World Transcripts
+## 4. Two Illustrative Walkthroughs
 
-Theory is cheap until it survives contact with real constraints. Here is how the HA-Johari Matrix changes outcomes in two everyday scenarios.
+To make the matrix concrete, the two composite scenarios below are distilled from recurring engineering and product bottlenecks, illustrating how applying HA-Johari step by step changes the trajectory of a session.
 
 ### Case 1: The Staff Architect Breaking a Local Optimum (Paths B, A & C in Action)
 
@@ -138,9 +138,7 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 #### Turn 1 — Inject Q4 (Hard Guardrails, Not Implementation Steps)
 
 <div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-    Prompt &middot; Architect
-  </div>
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · Architect</div>
   <p>I'm trying to eliminate intermittent DB connection-pool exhaustion during 80k QPS traffic spikes. Before proposing solutions, lock in these constraints:</p>
   <ol class="list-decimal pl-5 space-y-1.5">
     <li><strong>Current state:</strong> Multi-tier caching and DB sharding are already maxed out. Core order deductions and non-core marketing/points ledger writes contend for the same DB pool and downstream RPC threads.</li>
@@ -153,19 +151,15 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 
 #### Turn 2 — Trigger Q2 (Cross-Domain Structural Analogy)
 
-<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-    Prompt &middot; Architect
-  </div>
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · Architect</div>
   <p>We've exhausted the standard web-scale playbook. Step outside software engineering—how do <strong>electrical grids (peak shaving)</strong> or <strong>large parcel-sortation hubs during holiday surges</strong> degrade gracefully under a fixed capacity ceiling with a strict "zero lost packages" rule? Translate the underlying mechanism into our architecture.</p>
 </div>
 
 #### Turn 3 — Path B Emergence (Q3 → Q2 → Q1: The Crucible)
 
-<div class="not-prose my-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3 shadow-xs">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-violet-100 dark:bg-violet-950/70 px-2 py-0.5 text-xs font-semibold text-violet-800 dark:text-violet-300">
-    AI &middot; Synthesis
-  </div>
+<div class="not-prose my-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200">AI · Synthesis</div>
   <p>Parcel hubs don't throw excess packages into the street (your failed 503s). They combine <strong>SLA-tiered lane separation</strong> with <strong>dynamic buffer backpressure</strong>. Given your <em>3-second delay tolerance + zero-drop</em> rule, build a <strong>value-tiered dynamic token reservoir</strong>:</p>
   <ul class="list-disc pl-5 space-y-1.5">
     <li>Split ingress into a <em>priority express lane</em> (core orders) and a <em>deferrable freight lane</em> (marketing ledgers).</li>
@@ -176,35 +170,29 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 
 #### Turn 4 — Path A + Path C (The Spotlight + Live Co-Creation)
 
-<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-    Prompt &middot; Architect
-  </div>
+<div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · Architect</div>
   <p>Wait—that "dynamic reservoir" just clicked. We already have an underutilized Kafka edge cluster sitting idle during daytime peaks, plus 40% spare RAM on app nodes for a lightweight local RingBuffer micro-batcher. We don't even need new middleware.</p>
   <p>Before we commit, run an <strong>epistemic boundary check</strong>: list what is solid in this design, what still rests on unverified assumptions (e.g., data loss on sudden node crash before flush), and let's design the fallback together.</p>
 </div>
 
 *(Here, the architect's sudden recall of idle infrastructure is **Path A**; the ensuing back-and-forth on crash-recovery—co-deriving a local RingBuffer paired with a lightweight WAL spillover into the idle Kafka cluster—crystallizes live as a **Path C** breakthrough.)*
 
-**Outcome:** Four turns later, a lightweight *tiered backpressure + idle-queue reuse* design—one neither party held at Turn 1—shipped in two weeks at one-third the originally projected cost, with zero peak meltdowns.
+**Outcome**: Four turns later, a lightweight *tiered backpressure + idle-queue reuse* architecture—one neither party held at Turn 1—crystallizes cleanly in Quadrant I, preserving core order consistency without new hardware while turning idle infrastructure into a buffered fallback path.
 
 ### Case 2: The Growth PM Reversing Generic AI Slop (Reclaiming Q4)
 
-**Setup:** A growth PM needs an anniversary re-engagement campaign for lapsed customers.
+**Setup**: A growth PM needs an anniversary re-engagement campaign for lapsed customers.
 
 #### The Hands-Off Opening (Leaving Q4 Empty)
 
 <div class="not-prose my-4 space-y-3">
   <div class="rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
-    <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-      Prompt &middot; PM
-    </div>
+    <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · PM</div>
     <p>Write a creative anniversary re-engagement campaign for lapsed users to boost retention.</p>
   </div>
   <div class="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-2.5">
-    <div class="inline-flex items-center gap-1.5 rounded-md bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 text-xs font-semibold text-rose-800 dark:text-rose-200">
-      AI &middot; Predictable Slop
-    </div>
+    <div class="inline-flex items-center gap-1.5 rounded-md bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 text-xs font-semibold text-rose-800 dark:text-rose-200">AI · Predictable Slop</div>
     <p><em>Theme: "Celebrate With Us!"</em></p>
     <ol class="list-decimal pl-5 space-y-1">
       <li>Send a $30-off coupon.</li>
@@ -217,14 +205,10 @@ Instead of staying boxed into familiar distributed-systems patterns, he ran a fo
 
 Polished, fluent, and completely unshippable: the team has zero subsidy budget, high-LTV users ignore discount coupons, and bulk SMS open rates are dead.
 
-#### The HA-Johari Reset (Reverse Interview + Context Four-Pack)
-
 #### Turn 1 — Pull Q4 Out via Reverse Interview
 
 <div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-2.5">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-    Prompt &middot; PM
-  </div>
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · PM</div>
   <p>I'm designing an anniversary re-engagement campaign for lapsed users. Before drafting anything, act as a skeptical VP of Growth and ask me the 3 sharpest questions about our audience, budget guardrails, proprietary assets, and past channel failures—with your default assumption for each so I can quickly correct you.</p>
 </div>
 
@@ -233,9 +217,7 @@ Polished, fluent, and completely unshippable: the team has zero subsidy budget, 
 #### Turn 2 — Populate Q4
 
 <div class="not-prose my-4 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">
-    Prompt &middot; PM
-  </div>
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-sky-100 dark:bg-sky-900/60 px-2 py-0.5 text-xs font-semibold text-sky-800 dark:text-sky-200">Prompt · PM</div>
   <p>Correcting your defaults with our real constraints:</p>
   <ol class="list-decimal pl-5 space-y-1.5">
     <li><strong>Audience:</strong> High-LTV customers dormant for &gt;90 days; price-insensitive and immune to small discounts.</li>
@@ -248,10 +230,8 @@ Polished, fluent, and completely unshippable: the team has zero subsidy budget, 
 
 #### Turn 3 — High-Signal Q1 Delivery
 
-<div class="not-prose my-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3 shadow-xs">
-  <div class="inline-flex items-center gap-1.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-    AI &middot; Grounded Output
-  </div>
+<div class="not-prose my-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 sm:p-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 space-y-3">
+  <div class="inline-flex items-center gap-1.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200">AI · Grounded Output</div>
   <p>With zero cash budget and rich historical telemetry, drop discounting entirely and pull two psychological levers: <strong>earned legacy (sunk-value recall)</strong> and <strong>status exclusivity</strong>.</p>
   <ol class="list-decimal pl-5 space-y-1.5">
     <li><strong>Hook (No Bulk SMS):</strong> Send an in-app / direct personalized card—no mention of "promotion"—delivering a <em>"Your Year in Review"</em> micro-report (e.g., <em>"You completed 42 deep projects here last year—top 4% of peers"</em>).</li>
