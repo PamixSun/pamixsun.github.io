@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680">
+  <defs>
+    <marker id="axis-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .fig-tag { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12.5px; fill: #64748B; }
+      .sec-title { font-size: 13px; font-weight: 700; }
+      .q-sub { font-size: 11px; fill: #475569; }
+      .axis-lbl { font-size: 10.5px; font-weight: 700; fill: #334155; }
+      .pill-sm { font-size: 10.5px; font-weight: 700; }
+      .badge-abc { font-size: 11.5px; font-weight: 800; fill: #FFFFFF; }
+      .panel-h { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .path-h { font-size: 12px; font-weight: 700; }
+      .body-sm { font-size: 11.5px; fill: #334155; }
+      .sum-h { font-size: 12.5px; font-weight: 700; fill: #92400E; }
+      .sum-b { font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="958.5" height="678.5" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="36" y="24" width="46" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="59" y="39" text-anchor="middle" class="fig-tag">FIG. 3</text>
+  <text x="94" y="41" class="title">Dynamic Cognitive Evolution: Stock Alignment to Q3 Emergence</text>
+  <text x="94" y="63" class="subtitle">Axes expand over multi-turn dialogue; past the cognitive phase transition, unknowns crystallize via Paths A, B &amp; C</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Dynamic Topology -->
+  <rect x="36" y="94" width="580" height="460" rx="12" fill="#FAFCFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <rect x="50" y="104" width="234" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="167" y="118" text-anchor="middle" class="pill-sm" fill="#475569">Outer Dashed Frame: Expanding Axes ↗</text>
+
+  <!-- Q2 -->
+  <rect x="52" y="138" width="242" height="234" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="66" y="160" class="sec-title" fill="#1E40AF">Q2: Cross-Domain Mine</text>
+  <text x="66" y="178" class="q-sub">AI breadth &amp; novel AI-synthesized models</text>
+
+  <!-- Q1 -->
+  <rect x="314" y="138" width="284" height="234" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="330" y="160" class="sec-title" fill="#B45309">Q1: Alignment &amp; Emergence Pool</text>
+  <text x="330" y="178" class="q-sub">Aligned inventory + net-new breakthroughs</text>
+
+  <!-- Q3 -->
+  <rect x="52" y="412" width="242" height="126" rx="10" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="66" y="502" class="sec-title" fill="#6D28D9">Q3: Discovery Frontier</text>
+  <text x="66" y="522" class="q-sub">Context density triggers phase transition</text>
+
+  <!-- Q4 -->
+  <rect x="314" y="412" width="284" height="126" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="330" y="502" class="sec-title" fill="#047857">Q4: Tacit Context</text>
+  <text x="330" y="522" class="q-sub">Private guardrails &amp; human breakthroughs</text>
+
+  <!-- Dynamic Axes -->
+  <line x1="304" y1="546" x2="304" y2="112" stroke="#1E293B" stroke-width="2.2" marker-end="url(#axis-main)"/>
+  <line x1="46" y1="386" x2="606" y2="386" stroke="#1E293B" stroke-width="2.2" marker-end="url(#axis-main)"/>
+  <text x="316" y="118" class="axis-lbl">AI Knowledge (Y)</text>
+  <text x="606" y="404" text-anchor="end" class="axis-lbl">Human (X)</text>
+
+  <!-- Stock Alignment Arrows -->
+  <path d="M 222 214 L 386 214" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <rect x="242" y="204" width="124" height="20" rx="10" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="304" y="218" text-anchor="middle" class="pill-sm" fill="#1E40AF">Analogy (Q2 → Q1)</text>
+
+  <path d="M 518 462 L 518 292" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <rect x="458" y="328" width="120" height="20" rx="10" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="518" y="342" text-anchor="middle" class="pill-sm" fill="#065F46">Context (Q4 → Q1)</text>
+
+  <!-- Phase Transition Arc -->
+  <path d="M 218 386 A 86 86 0 0 1 304 300" fill="none" stroke="#9333EA" stroke-width="2.8" stroke-dasharray="5,4"/>
+  <rect x="116" y="294" width="122" height="22" rx="11" fill="#7C3AED"/>
+  <text x="177" y="309" text-anchor="middle" class="pill-sm" fill="#FFFFFF">Phase Transition</text>
+
+  <!-- Three Q3 Pathways -->
+  <path d="M 96 444 L 96 256 L 382 256" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <circle cx="96" cy="340" r="12" fill="#2563EB"/>
+  <text x="96" y="344" text-anchor="middle" class="badge-abc">B</text>
+
+  <path d="M 236 452 L 396 304" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arr-purple)"/>
+  <circle cx="348" cy="348" r="12" fill="#7C3AED"/>
+  <text x="348" y="352" text-anchor="middle" class="badge-abc">C</text>
+
+  <path d="M 248 462 L 432 462 L 432 292" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-green)"/>
+  <circle cx="432" cy="442" r="12" fill="#059669"/>
+  <text x="432" y="446" text-anchor="middle" class="badge-abc">A</text>
+
+  <!-- Right Legend Panel -->
+  <rect x="634" y="94" width="290" height="460" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="779" y="124" text-anchor="middle" class="panel-h">Three Pathways Out of Q3</text>
+  <line x1="654" y1="138" x2="904" y2="138" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Path A -->
+  <rect x="650" y="154" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+  <circle cx="672" cy="178" r="11" fill="#059669"/>
+  <text x="672" y="182" text-anchor="middle" class="badge-abc">A</text>
+  <text x="692" y="182" class="path-h" fill="#047857">Q3→Q4→Q1 | The Spotlight</text>
+  <text x="664" y="206" class="body-sm">AI questioning sparks human intuition</text>
+  <text x="664" y="226" class="body-sm">or a real-world probe. Human discovers</text>
+  <text x="664" y="246" class="body-sm">first (Q4), then aligns AI (Q1).</text>
+
+  <!-- Path B -->
+  <rect x="650" y="286" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <circle cx="672" cy="310" r="11" fill="#2563EB"/>
+  <text x="672" y="314" text-anchor="middle" class="badge-abc">B</text>
+  <text x="692" y="314" class="path-h" fill="#1D4ED8">Q3→Q2→Q1 | The Crucible</text>
+  <text x="664" y="338" class="body-sm">Absorbing constraints, AI synthesizes a</text>
+  <text x="664" y="358" class="body-sm">novel cross-domain design (Q2), then</text>
+  <text x="664" y="378" class="body-sm">unpacks it for human mastery (Q1).</text>
+
+  <!-- Path C -->
+  <rect x="650" y="418" width="258" height="118" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2"/>
+  <circle cx="672" cy="442" r="11" fill="#7C3AED"/>
+  <text x="672" y="446" text-anchor="middle" class="badge-abc">C</text>
+  <text x="692" y="446" class="path-h" fill="#6D28D9">Q3→Q1 Direct | The Collider</text>
+  <text x="664" y="470" class="body-sm">Rapid hypothesis &amp; pushback cross the</text>
+  <text x="664" y="490" class="body-sm">threshold; a new framework crystallizes</text>
+  <text x="664" y="510" class="body-sm">live for both sides at once.</text>
+
+  <!-- Bottom Summary -->
+  <rect x="36" y="572" width="888" height="84" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="36" y="572" width="5" height="84" rx="2.5" fill="#D97706"/>
+  <text x="58" y="596" class="sum-h">Core Principle: Stock Alignment (2x–3x) + Emergent Discovery (10x)</text>
+  <text x="58" y="619" class="sum-b">1. Inventory Layer: Sync tacit guardrails (Q4→Q1) and cross-domain analogies (Q2→Q1) to build a rock-solid Q1 base.</text>
+  <text x="58" y="641" class="sum-b">2. Emergence Layer: Accelerate context density past the phase transition, converting Q3 unknowns via Paths A, B &amp; C.</text>
+</svg>

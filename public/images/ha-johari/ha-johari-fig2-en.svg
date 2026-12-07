@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="mini-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 2 L 8.5 5 L 0 8 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .fig-tag { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12.5px; fill: #64748B; }
+      .panel-tag { font-size: 10.5px; font-weight: 700; fill: #B91C1C; letter-spacing: 0.4px; }
+      .panel-title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .mini-axis-txt { font-size: 10px; font-weight: 600; fill: #64748B; }
+      .q-name { font-size: 12px; font-weight: 700; }
+      .q-sub { font-size: 10.5px; font-weight: 600; }
+      .wall-txt { font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+      .diag-label { font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .diag-body { font-size: 11.5px; fill: #334155; }
+      .vs-txt { font-size: 12.5px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="958.5" height="538.5" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="36" y="24" width="46" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="59" y="39" text-anchor="middle" class="fig-tag">FIG. 2</text>
+  <text x="94" y="41" class="title">Diagnosing the Two Failure Modes on the HA-Johari Grid</text>
+  <text x="94" y="63" class="subtitle">Opposite symptoms, identical root cause: either underestimating AI's cross-domain leverage or abdicating human context</text>
+  <line x1="36" y1="78" x2="924" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL ================= -->
+  <rect x="36" y="96" width="420" height="416" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="56" y="114" width="58" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="85" y="128" text-anchor="middle" class="panel-tag">MODE 1</text>
+  <text x="124" y="130" class="panel-title">The Insular Expert (Undervalues AI)</text>
+  <line x1="56" y1="146" x2="436" y2="146" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="246" y="164" text-anchor="middle" class="mini-axis-txt">AI Knowledge ▲</text>
+  <text x="415" y="268" text-anchor="start" class="mini-axis-txt">Human ►</text>
+  <line x1="76" y1="264" x2="410" y2="264" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#mini-axis)"/>
+
+  <!-- Q2 -->
+  <rect x="82" y="172" width="154" height="86" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="159" y="206" text-anchor="middle" class="q-name" fill="#475569">Q2: Cross-Domain</text>
+  <rect x="108" y="220" width="102" height="22" rx="11" fill="#CBD5E1"/>
+  <text x="159" y="235" text-anchor="middle" class="q-sub" fill="#475569">Locked / Ignored</text>
+
+  <!-- Q1 -->
+  <rect x="256" y="172" width="154" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="333" y="206" text-anchor="middle" class="q-name" fill="#94A3B8">Q1: Alignment</text>
+  <text x="333" y="232" text-anchor="middle" class="q-sub" fill="#94A3B8">Stuck at 2x chores</text>
+
+  <!-- Q3 -->
+  <rect x="82" y="270" width="154" height="86" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="159" y="317" text-anchor="middle" class="q-name" fill="#94A3B8">Q3: Unknowns</text>
+
+  <!-- Q4 -->
+  <rect x="256" y="270" width="154" height="86" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="333" y="304" text-anchor="middle" class="q-name" fill="#065F46">Q4: Tacit Context</text>
+  <rect x="284" y="318" width="98" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="333" y="333" text-anchor="middle" class="q-sub" fill="#047857">Siloed / Guarded</text>
+
+  <!-- Red Wall -->
+  <line x1="246" y1="170" x2="246" y2="358" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="206" y="253" width="80" height="22" rx="11" fill="#DC2626"/>
+  <text x="246" y="268" text-anchor="middle" class="wall-txt">Silo Barrier</text>
+
+  <!-- Left Diagnosis -->
+  <rect x="56" y="378" width="380" height="114" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="402" class="diag-label">Pathology:</text>
+  <text x="142" y="402" class="diag-body">Trapped in small chores; doubts AI's cross-field value.</text>
+  <text x="72" y="428" class="diag-label">Outcome:</text>
+  <text x="142" y="428" class="diag-body">Neither shares private context nor draws on adjacent</text>
+  <text x="142" y="448" class="diag-body">disciplines—forfeiting the compounding upside of</text>
+  <text x="142" y="468" class="diag-body">human scar tissue fused with cross-domain breadth.</text>
+
+  <!-- ================= CENTER VS ================= -->
+  <line x1="480" y1="120" x2="480" y2="490" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+  <circle cx="480" cy="264" r="18" fill="#0F172A"/>
+  <text x="480" y="269" text-anchor="middle" class="vs-txt">VS</text>
+
+  <!-- ================= RIGHT PANEL ================= -->
+  <rect x="504" y="96" width="420" height="416" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="524" y="114" width="58" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="553" y="128" text-anchor="middle" class="panel-tag">MODE 2</text>
+  <text x="592" y="130" class="panel-title">Hands-Off Delegator (Undervalues Self)</text>
+  <line x1="524" y1="146" x2="904" y2="146" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="714" y="164" text-anchor="middle" class="mini-axis-txt">AI Knowledge ▲</text>
+  <text x="883" y="268" text-anchor="start" class="mini-axis-txt">Human ►</text>
+  <line x1="714" y1="360" x2="714" y2="170" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#mini-axis)"/>
+  <line x1="544" y1="264" x2="878" y2="264" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#mini-axis)"/>
+
+  <!-- Q2 -->
+  <rect x="550" y="172" width="154" height="86" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="627" y="206" text-anchor="middle" class="q-name" fill="#1E40AF">Q2: General AI</text>
+  <rect x="576" y="220" width="102" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="627" y="235" text-anchor="middle" class="q-sub" fill="#1D4ED8">Over-Relied On</text>
+
+  <!-- Q1 -->
+  <rect x="724" y="172" width="154" height="86" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="801" y="206" text-anchor="middle" class="q-name" fill="#94A3B8">Q1: Alignment</text>
+  <text x="801" y="232" text-anchor="middle" class="q-sub" fill="#94A3B8">Missing Foundation</text>
+
+  <!-- Q3 -->
+  <rect x="550" y="270" width="154" height="86" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="627" y="304" text-anchor="middle" class="q-name" fill="#991B1B">Q3: Blind Spot</text>
+  <rect x="572" y="318" width="110" height="22" rx="11" fill="#FEE2E2"/>
+  <text x="627" y="333" text-anchor="middle" class="q-sub" fill="#DC2626">Guessing &amp; Slop</text>
+
+  <!-- Q4 -->
+  <rect x="724" y="270" width="154" height="86" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="801" y="304" text-anchor="middle" class="q-name" fill="#DC2626">Q4: Guardrails</text>
+  <rect x="748" y="318" width="106" height="22" rx="11" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="801" y="333" text-anchor="middle" class="q-sub" fill="#DC2626">Left Empty</text>
+
+  <!-- Outer Red Arc -->
+  <path d="M 550 214 C 520 228, 520 300, 545 314" fill="none" stroke="#DC2626" stroke-width="2.4" marker-end="url(#red-arrow)"/>
+  <rect x="506" y="254" width="38" height="20" rx="10" fill="#DC2626"/>
+  <text x="525" y="268" text-anchor="middle" class="wall-txt">Slip</text>
+
+  <!-- Right Diagnosis -->
+  <rect x="524" y="378" width="380" height="114" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="540" y="402" class="diag-label">Pathology:</text>
+  <text x="610" y="402" class="diag-body">Assumes AI is omniscient; abdicates human framing.</text>
+  <text x="540" y="428" class="diag-label">Outcome:</text>
+  <text x="610" y="428" class="diag-body">Missing constraints force probabilistic guessing in</text>
+  <text x="610" y="448" class="diag-body">Q3—producing fluent, structurally polished outputs</text>
+  <text x="610" y="468" class="diag-body">that break immediately on contact with reality.</text>
+</svg>
