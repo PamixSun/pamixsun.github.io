@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { ListTree, ArrowUp } from 'lucide-astro';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -11,29 +12,156 @@ const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 
 {filteredHeadings.length > 0 && (
   <aside class="hidden lg:block">
-    <div class="sticky top-24 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/50 p-5">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-        On this page
-      </h2>
-      <nav aria-label="Table of contents">
-        <ul class="space-y-2 text-sm">
-          {filteredHeadings.map((heading) => (
-            <li
-              class:list={[
-                heading.depth === 3 && 'pl-3',
-                heading.depth === 4 && 'pl-6',
-              ]}
-            >
-              <a
-                href={`#${heading.slug}`}
-                class="block text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors leading-snug"
-              >
-                {heading.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <div class="sticky top-24 rounded-2xl border border-slate-200/75 dark:border-slate-800/75 bg-white/65 dark:bg-slate-900/45 backdrop-blur-md shadow-xs overflow-hidden">
+      <!-- Subtle Reading Progress Bar -->
+      <div class="h-0.5 w-full bg-slate-100 dark:bg-slate-800/80">
+        <div
+          id="toc-progress-bar"
+          class="h-full w-0 bg-gradient-to-r from-indigo-500 to-sky-500 transition-[width] duration-150 ease-out"
+        ></div>
+      </div>
+
+      <div class="p-5">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <h2 class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+            <ListTree class="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
+            On this page
+          </h2>
+          <span
+            id="toc-progress-text"
+            class="text-[11px] font-mono tabular-nums text-slate-400 dark:text-slate-500"
+          >
+            0%
+          </span>
+        </div>
+
+        <nav
+          id="toc-nav"
+          aria-label="Table of contents"
+          class="max-h-[calc(100vh-14rem)] overflow-y-auto pr-1 [scrollbar-width:thin] [scrollbar-color:theme(colors.slate.300)_transparent] dark:[scrollbar-color:theme(colors.slate.700)_transparent]"
+        >
+          <ul class="border-l border-slate-200/90 dark:border-slate-800/90 space-y-0.5">
+            {filteredHeadings.map((heading) => (
+              <li>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link={heading.slug}
+                  class:list={[
+                    'toc-link block -ml-px border-l-2 border-transparent py-1.5 pr-2.5 rounded-r-md transition-all duration-150 leading-snug hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/60 dark:hover:bg-slate-800/40',
+                    heading.depth === 2 && 'pl-3.5 text-[13px] font-medium text-slate-700 dark:text-slate-300',
+                    heading.depth === 3 && 'pl-6 text-[12.5px] text-slate-500 dark:text-slate-400',
+                    heading.depth === 4 && 'pl-8 text-[12px] text-slate-400 dark:text-slate-500',
+                  ]}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between">
+          <a
+            href="#"
+            id="toc-back-to-top"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          >
+            <ArrowUp class="h-3.5 w-3.5" />
+            Back to top
+          </a>
+        </div>
+      </div>
     </div>
   </aside>
 )}
+
+<script is:inline>
+  (function () {
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    if (!tocLinks.length) return;
+
+    const progressBar = document.getElementById('toc-progress-bar');
+    const progressText = document.getElementById('toc-progress-text');
+    const tocNav = document.getElementById('toc-nav');
+    const article = document.querySelector('article');
+
+    const activeClasses = [
+      'border-indigo-600',
+      'dark:border-indigo-400',
+      'text-indigo-600',
+      'dark:text-indigo-400',
+      'bg-indigo-50/70',
+      'dark:bg-indigo-950/35',
+      'font-medium',
+    ];
+
+    const headingElements = tocLinks
+      .map((link) => {
+        const slug = link.getAttribute('data-toc-link');
+        return slug ? document.getElementById(slug) : null;
+      })
+      .filter(Boolean);
+
+    function setActive(slug) {
+      tocLinks.forEach((link) => {
+        const isMatch = link.getAttribute('data-toc-link') === slug;
+        if (isMatch) {
+          link.classList.remove('border-transparent');
+          link.classList.add(...activeClasses);
+          // Keep active item visible inside scrollable TOC
+          if (tocNav) {
+            const navRect = tocNav.getBoundingClientRect();
+            const linkRect = link.getBoundingClientRect();
+            if (linkRect.top < navRect.top + 24 || linkRect.bottom > navRect.bottom - 24) {
+              link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          }
+        } else {
+          link.classList.remove(...activeClasses);
+          link.classList.add('border-transparent');
+        }
+      });
+    }
+
+    function updateProgressAndActive() {
+      // Reading progress based on article scroll
+      if (article && progressBar && progressText) {
+        const rect = article.getBoundingClientRect();
+        const total = article.offsetHeight - window.innerHeight * 0.6;
+        const scrolled = Math.max(0, -rect.top + window.innerHeight * 0.2);
+        const pct = total > 0 ? Math.min(100, Math.max(0, Math.round((scrolled / total) * 100))) : 100;
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = `${pct}%`;
+      }
+
+      // Find the last heading above the top threshold
+      const threshold = 130;
+      let currentSlug = headingElements[0]?.id || '';
+      for (const el of headingElements) {
+        if (el.getBoundingClientRect().top <= threshold) {
+          currentSlug = el.id;
+        } else {
+          break;
+        }
+      }
+      if (currentSlug) setActive(currentSlug);
+    }
+
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateProgressAndActive();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    updateProgressAndActive();
+  })();
+</script>
