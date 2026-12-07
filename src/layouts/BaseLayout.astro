@@ -19,6 +19,7 @@ const {
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`;
 const canonicalURL = new URL(Astro.url.pathname, SITE.siteUrl);
 const ogImage = new URL(image, SITE.siteUrl);
+const goatcounterCode = SITE.analytics.goatcounterCode;
 ---
 
 <!doctype html>
@@ -67,5 +68,13 @@ const ogImage = new URL(image, SITE.siteUrl);
       <slot />
     </main>
     <Footer />
+
+    {import.meta.env.PROD && goatcounterCode && (
+      <script
+        data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+        async
+        src="//gc.zgo.at/count.js"
+      ></script>
+    )}
   </body>
 </html>

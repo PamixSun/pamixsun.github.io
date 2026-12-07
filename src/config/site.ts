@@ -36,4 +36,9 @@ export const SITE = {
     category: 'General',
     categoryId: 'DIC_kwDOAV60ps4DMtCd',
   },
+  // GoatCounter privacy-friendly analytics (https://www.goatcounter.com)
+  // Register your site code (e.g. "pamixsun" -> https://pamixsun.goatcounter.com)
+  analytics: {
+    goatcounterCode: 'pamixsun',
+  },
 } as const;
